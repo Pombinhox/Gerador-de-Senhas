@@ -1,0 +1,20 @@
+{
+  "name": "cyberpass-backend",
+  "version": "1.0.0",
+  "description": "Backend do CyberPass - Gerador de Senhas Fortes com segurança criptográfica",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.4.0"
+  },
+  "keywords": ["password-generator", "security", "cyberpass"],
+  "author": "CyberPass",
+  "license": "MIT"
+}

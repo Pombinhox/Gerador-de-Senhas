@@ -1,0 +1,259 @@
+/**
+ * 📚 TAILWIND CSS
+ * As três diretivas abaixo importam os estilos do Tailwind:
+ * - @tailwind base: Reset CSS e estilos base
+ * - @tailwind components: Classes de componentes reutilizáveis
+ * - @tailwind utilities: Classes utilitárias (flex, p-4, text-lg, etc.)
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   🎨 ESTILOS GLOBAIS — TEMA CYBERPUNK
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #0a0a0f;
+  color: #e0e0f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   🔮 SCROLLBAR CUSTOMIZADA
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e1e2e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff40;
+}
+
+/* ============================================================
+   ✨ EFEITOS NEON
+   ============================================================ */
+
+.neon-glow-cyan {
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.15),
+              0 0 20px rgba(0, 240, 255, 0.08),
+              0 0 40px rgba(0, 240, 255, 0.04);
+}
+
+.neon-glow-green {
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.15),
+              0 0 20px rgba(0, 255, 136, 0.08),
+              0 0 40px rgba(0, 255, 136, 0.04);
+}
+
+.neon-glow-magenta {
+  box-shadow: 0 0 10px rgba(255, 0, 170, 0.15),
+              0 0 20px rgba(255, 0, 170, 0.08),
+              0 0 40px rgba(255, 0, 170, 0.04);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5),
+               0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5),
+               0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+/* ============================================================
+   🌌 BACKGROUND GRID ANIMADO
+   ============================================================ */
+
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridFlow 20s linear infinite;
+}
+
+@keyframes gridFlow {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* ============================================================
+   🃏 CARD GLASSMORPHISM
+   ============================================================ */
+
+.glass-card {
+  background: rgba(18, 18, 26, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.08);
+  border-radius: 16px;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 240, 255, 0.15);
+}
+
+/* ============================================================
+   🎚️ RANGE SLIDER CUSTOMIZADO
+   ============================================================ */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #1e1e2e;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00f0ff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5),
+              0 0 20px rgba(0, 240, 255, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.6),
+              0 0 30px rgba(0, 240, 255, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00f0ff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* ============================================================
+   ✅ CHECKBOX CUSTOMIZADO
+   ============================================================ */
+
+.cyber-checkbox {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.cyber-checkbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cyber-checkbox .checkmark {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #2a2a3e;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.cyber-checkbox input:checked ~ .checkmark {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: #00f0ff;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.cyber-checkbox .checkmark svg {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.2s ease;
+}
+
+.cyber-checkbox input:checked ~ .checkmark svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cyber-checkbox:hover .checkmark {
+  border-color: #00f0ff80;
+}
+
+/* ============================================================
+   🔘 TOGGLE SWITCH
+   ============================================================ */
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: #1e1e2e;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch.active {
+  background: rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+.toggle-switch .toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.toggle-switch.active .toggle-knob {
+  left: 23px;
+  background: #00f0ff;
+  box-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
+}
+
+/* ============================================================
+   📱 RESPONSIVIDADE UTILITÁRIA
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .glass-card {
+    border-radius: 12px;
+  }
+}
